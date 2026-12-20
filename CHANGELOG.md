@@ -13,4 +13,4 @@ The first public release.
 - A page for Hermes Desktop: a moon cub whose mood follows what Morpheus is doing, a switch for the daily review, a Review now button, two memory meters and the four lists.
 - `hermes morpheus` in the terminal and `/morpheus` in chat: `status`, `save`, `skip`, `undo`, and `hermes morpheus run`.
 - One review at a time, whoever starts it.
-- Run on Hermes 1.0.3, 1.0.4 and 1.0.7.
+- Needs Hermes 1.0.8 or later, the release this version was run on. Earlier builds of the plugin ran on 1.0.3, 1.0.4 and 1.0.7; the page now uses app features those releases do not have.

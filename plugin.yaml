@@ -8,8 +8,8 @@ author: Rayhanson-Git
 license: MIT
 homepage: https://github.com/Rayhanson-Git/hermes-morpheus
 tags: [memory, review, desktop]
-# The oldest Hermes release Morpheus was run on.
-requires_hermes: ">=1.0.3"
+# The oldest Hermes release this version was run on.
+requires_hermes: ">=1.0.8"
 config_schema:
   enabled:       {type: bool, default: true, label: "Review conversations once a day",
                   description: "When off, Morpheus only runs when you start it yourself."}
