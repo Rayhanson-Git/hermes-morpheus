@@ -73,7 +73,9 @@ def collect(since: float) -> list[dict]:
     messages = []
     try:
         with open_persistence_reader(get_hermes_home()) as reader:
-            query = SessionQuery(exclude_sources=NOT_CONVERSATIONS, order=SessionOrder.LAST_ACTIVE)
+            # Archived chats are read too: archiving tidies the chat list, it does not unsay anything.
+            # Hidden sessions and child sessions stay out, as Hermes's defaults have it.
+            query = SessionQuery(exclude_sources=NOT_CONVERSATIONS, order=SessionOrder.LAST_ACTIVE, include_archived=True)
             for entry in reader.sessions.list_sessions(query, SessionWindow(limit=SESSION_LIMIT)):
                 session = entry.session
                 if max(entry.last_active or 0, session.started_at or 0) < since:

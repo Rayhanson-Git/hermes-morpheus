@@ -68,7 +68,7 @@ The facts in the screenshot are made-up examples. Under the cub:
 
 ## How a fact is found
 
-1. Morpheus reads what you and Hermes said since its last review, and never further back than seven days. It reads conversations only. Sessions that Hermes marks as automated are left out: scheduled jobs, one-shot prompts from scripts, webhooks, and sub-agent tasks.
+1. Morpheus reads what you and Hermes said since its last review, and never further back than seven days. It reads conversations only, including chats you have archived. Sessions that Hermes marks as automated are left out: scheduled jobs, one-shot prompts from scripts, webhooks, and sub-agent tasks.
 2. The text is passed through Hermes's secret scrubber and sent to the model you already use in Hermes, fenced and labelled as untrusted data. The model is asked for lasting facts only, each with the exact words you used. The prompt tells it that returning nothing is a good answer.
 3. The model's answer is not trusted. Code checks every candidate, and one is dropped unless every one of these holds:
    - Each quote is found word for word in a message you wrote. Hermes's replies never count as evidence.

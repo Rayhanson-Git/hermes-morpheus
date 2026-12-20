@@ -2,6 +2,10 @@
 
 Each release's notes. A release raises `version` in `plugin.yaml` and is merged to `main`; installed copies pick it up through Hermes's own plugin updater (`hermes plugins update morpheus`, or by itself within about a day).
 
+## 0.1.2
+
+- Archived chats are now read. Morpheus used Hermes's default session list, which leaves archived chats out, so a conversation archived before the daily review was never seen. Hidden and child sessions are still left out.
+
 ## 0.1.1
 
 - Fixes every review failing on Claude models. Anthropic's API refuses an answer format with an open object, so the model call came back with an error and nothing was proposed. The format is now closed at every level, which OpenAI's strict mode also accepts. Found on a Hermes set to a Claude model; the earlier tests ran on a GPT model.

@@ -1,5 +1,5 @@
 name: morpheus
-version: "0.1.1"
+version: "0.1.2"
 description: >-
   Re-reads recent conversations while Hermes is idle, proposes the few lasting facts with the
   user's own words as evidence, saves the ones the user approves to built-in memory through
