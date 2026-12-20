@@ -143,6 +143,16 @@ class ProposeTest(unittest.TestCase):
         self.assertEqual((found, stats["failed_batches"]), ([], 1))
         self.assertEqual(stats["error"], "RuntimeError: model down")
 
+    def test_a_model_error_that_echoes_a_secret_is_reduced_to_its_kind(self):
+        def llm(instructions, text, schema):
+            raise RuntimeError("401 invalid x-api-key sk-" + "a1b2c3d4e5f6g7h8i9j0k1l2")
+
+        self.assertEqual(propose(MESSAGES, [], llm)[1]["error"], "RuntimeError")
+        scrubbed = propose(MESSAGES, [], llm, redact=lambda text: text.replace("401", "[code]"))[1]["error"]
+        self.assertEqual(scrubbed, "RuntimeError")  # still key-shaped after the scrubber, so only the kind is kept
+        self.assertEqual(propose(MESSAGES, [], lambda *a: 1 / 0, redact=lambda text: text.upper())[1]["error"],
+                         "ZERODIVISIONERROR: DIVISION BY ZERO")  # the host's scrubber is applied to what is kept
+
 
 class StoreTest(unittest.TestCase):
     def setUp(self):

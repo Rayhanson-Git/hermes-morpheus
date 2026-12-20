@@ -130,6 +130,19 @@ def fenced(tag: str, body: str) -> str:
     return f"<{tag}>\n" + re.sub(rf"</?\s*{tag}\s*>", "[removed]", body, flags=re.IGNORECASE) + f"\n</{tag}>"
 
 
+def describe_error(exc: Exception, redact: Callable[[str], str] | None) -> str:
+    """The first line of a failed model call, kept so a review that keeps failing can be diagnosed.
+    It is stored and shown, and a provider can echo a key in its error, so it is screened like chat text."""
+    name = type(exc).__name__
+    detail = f"{name}: {exc}"[:300]
+    if redact:
+        try:
+            detail = redact(detail)
+        except Exception:
+            return name
+    return name if SECRET.search(detail) else detail
+
+
 def propose(messages: list[dict], known: list[str], llm: Llm,
             redact: Callable[[str], str] | None = None) -> tuple[list[dict], dict]:
     """Proposals found in ``messages``, strongest first, and counts of what happened."""
@@ -150,8 +163,7 @@ def propose(messages: list[dict], known: list[str], llm: Llm,
             candidates = (llm(INSTRUCTIONS, prompt, SCHEMA) or {}).get("proposals") or []
         except Exception as exc:  # one bad batch must not lose the night; the caller reports the count
             stats["failed_batches"] += 1
-            # The first failure is kept, cut short, so a review that keeps failing can be diagnosed.
-            stats["error"] = stats["error"] or f"{type(exc).__name__}: {exc}"[:300]
+            stats["error"] = stats["error"] or describe_error(exc, redact)
             continue
         for candidate in candidates:
             stats["candidates"] += 1
