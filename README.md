@@ -40,7 +40,7 @@ Morpheus goes back over your recent conversations while Hermes is idle and picks
 - Skip sets it aside. It is kept and never proposed again.
 - Undo takes a saved fact back out of memory.
 
-It is a plugin for Hermes 1.0.3 or later. It runs in Hermes Desktop, in the terminal and in chat.
+It is a plugin for Hermes 1.0.8 or later. It runs in Hermes Desktop, in the terminal and in chat.
 
 ## The page
 
