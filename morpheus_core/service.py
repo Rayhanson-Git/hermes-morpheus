@@ -114,9 +114,10 @@ def _pass(s: Store, now: float, llm: Llm, redact: Callable[[str], str] | None, c
             s.set_value("read_until", str(now))
         shown = s.release(datetime.date.fromtimestamp(now).isoformat(), cap)
         summary = (f"Read {stats['messages']} messages, found {len(found)} new facts, "
-                   f"{len(shown)} ready for review." + (" The model failed on part of it; that part is read again next time."
+                   f"{len(shown)} ready for review." + (f" The model call failed on part of it ({stats['error'].split(':')[0]}); "
+                                                        "that part is read again next time. `hermes morpheus status` shows the error."
                                                         if stats["failed_batches"] else ""))
-        s.set_value("last_run", json.dumps({"at": now, "summary": summary}))
+        s.set_value("last_run", json.dumps({"at": now, "summary": summary, "error": stats["error"]}))
         s.log("run", detail=json.dumps(stats))
         return summary
     finally:
@@ -257,6 +258,8 @@ def state() -> dict:
 
 def describe(view: dict) -> str:
     lines = [view["last_run"].get("summary", "Morpheus has not run yet.")]
+    if view["last_run"].get("error"):
+        lines.append(f"The model call's error: {view['last_run']['error']}")
     for title, key in (("To review", "pending"), ("In progress", "in_progress"), ("Saved", "saved"), ("Set aside", "archive")):
         for p in view[key]:
             said = "; ".join(f'{e["date"]}: "{e["quote"]}"' for e in p["evidence"])

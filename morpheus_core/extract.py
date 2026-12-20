@@ -51,16 +51,18 @@ For each fact give the exact words the user used: copy a short passage character
 Do not repeat a fact listed under <already_known>.
 Most conversations contain nothing worth keeping. Returning no proposals is a good answer."""
 
+# Every object is closed and lists all its properties as required: Anthropic's API refuses a schema
+# with an open object, and OpenAI's strict mode wants both.
 SCHEMA = {
-    "type": "object", "required": ["proposals"],
+    "type": "object", "required": ["proposals"], "additionalProperties": False,
     "properties": {"proposals": {"type": "array", "items": {
-        "type": "object", "required": ["text", "target", "evidence"],
+        "type": "object", "required": ["text", "target", "evidence"], "additionalProperties": False,
         "properties": {
             "text": {"type": "string"},
             "target": {"type": "string", "enum": ["user", "memory"],
                        "description": "user: about the person and their preferences. memory: their setup, projects, conventions."},
             "evidence": {"type": "array", "items": {
-                "type": "object", "required": ["message", "quote"],
+                "type": "object", "required": ["message", "quote"], "additionalProperties": False,
                 "properties": {"message": {"type": "string"}, "quote": {"type": "string"}}}},
         }}}},
 }
@@ -134,7 +136,7 @@ def propose(messages: list[dict], known: list[str], llm: Llm,
     # One huge paste must not fail its batch every night: only its first part is read.
     kept = [dict(m, text=(redact(m["text"]) if redact else m["text"])[:BATCH_CHARS]) for m in messages
             if m["role"] == "assistant" or (m["role"] == "user" and not INJECTED.search(m["text"]))]
-    stats = {"messages": len(kept), "candidates": 0, "failed_checks": 0, "duplicates": 0, "failed_batches": 0}
+    stats = {"messages": len(kept), "candidates": 0, "failed_checks": 0, "duplicates": 0, "failed_batches": 0, "error": ""}
     found: list[dict] = []
     for batch in batches(kept):
         by_ref = {f"m{number}": message for number, message in enumerate(batch, start=1)}
@@ -146,8 +148,10 @@ def propose(messages: list[dict], known: list[str], llm: Llm,
                   + fenced("untrusted_conversation", "\n".join(lines)))
         try:
             candidates = (llm(INSTRUCTIONS, prompt, SCHEMA) or {}).get("proposals") or []
-        except Exception:  # one bad batch must not lose the night; the caller reports the count
+        except Exception as exc:  # one bad batch must not lose the night; the caller reports the count
             stats["failed_batches"] += 1
+            # The first failure is kept, cut short, so a review that keeps failing can be diagnosed.
+            stats["error"] = stats["error"] or f"{type(exc).__name__}: {exc}"[:300]
             continue
         for candidate in candidates:
             stats["candidates"] += 1

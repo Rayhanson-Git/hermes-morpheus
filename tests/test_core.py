@@ -119,12 +119,29 @@ class ProposeTest(unittest.TestCase):
         self.assertIn("<untrusted_conversation>", seen["text"])
         self.assertNotIn("Apple", seen["text"])
 
+    def test_every_object_in_the_answer_schema_is_closed(self):
+        # Anthropic's API answers 400 to a schema with an open object, and every review then fails.
+        from morpheus_core.extract import SCHEMA
+
+        def objects(node):
+            if isinstance(node, dict):
+                if node.get("type") == "object":
+                    yield node
+                for value in node.values():
+                    yield from objects(value)
+        found = list(objects(SCHEMA))
+        self.assertEqual(len(found), 3)
+        for node in found:
+            self.assertIs(node.get("additionalProperties"), False)
+            self.assertEqual(sorted(node["required"]), sorted(node["properties"]))
+
     def test_a_failing_model_call_proposes_nothing(self):
         def llm(instructions, text, schema):
             raise RuntimeError("model down")
 
         found, stats = propose(MESSAGES, [], llm)
         self.assertEqual((found, stats["failed_batches"]), ([], 1))
+        self.assertEqual(stats["error"], "RuntimeError: model down")
 
 
 class StoreTest(unittest.TestCase):

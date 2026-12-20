@@ -2,6 +2,11 @@
 
 Each release's notes. A release raises `version` in `plugin.yaml` and is merged to `main`; installed copies pick it up through Hermes's own plugin updater (`hermes plugins update morpheus`, or by itself within about a day).
 
+## 0.1.1
+
+- Fixes every review failing on Claude models. Anthropic's API refuses an answer format with an open object, so the model call came back with an error and nothing was proposed. The format is now closed at every level, which OpenAI's strict mode also accepts. Found on a Hermes set to a Claude model; the earlier tests ran on a GPT model.
+- When a model call fails, the review's summary names the kind of error and `hermes morpheus status` shows its first line, so a review that keeps failing can be diagnosed.
+
 ## 0.1.0
 
 The first public release.
