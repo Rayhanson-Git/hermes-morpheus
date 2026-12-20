@@ -1,0 +1,31 @@
+# Private working context: never commit
+HANDOFF.md
+BUILD-HANDOFF-PROMPT.md
+docs/research/
+.claude/
+.ua/
+__pycache__/
+*.pyc
+.venv/
+
+# Scratch previews
+design/avatars/embedded-check.html
+
+# Local planning and decision notes
+.scratch/
+docs/adr/
+
+# Design options that were not chosen, and option sheets
+design/avatars/A-*.html
+design/avatars/B-*.html
+design/avatars/index.html
+design/avatars/build_sheet.py
+design/avatars/sheet-*.jpg
+design/logo/
+
+.DS_Store
+
+# Secrets never belong here
+.env
+.env.*
+!.env.example

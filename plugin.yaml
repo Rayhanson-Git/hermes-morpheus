@@ -1,0 +1,17 @@
+name: morpheus
+version: "0.1.0"
+description: >-
+  Re-reads recent conversations while Hermes is idle, proposes the few lasting facts with the
+  user's own words as evidence, saves the ones the user approves to built-in memory through
+  the memory tool, and can undo a save.
+author: Rayhanson-Git
+license: MIT
+homepage: https://github.com/Rayhanson-Git/hermes-morpheus
+tags: [memory, review, desktop]
+# The oldest Hermes release Morpheus was run on.
+requires_hermes: ">=1.0.3"
+config_schema:
+  enabled:       {type: bool, default: true, label: "Review conversations once a day",
+                  description: "When off, Morpheus only runs when you start it yourself."}
+  max_per_night: {type: int, default: 5, label: "Most proposals per day",
+                  description: "The rest wait for a later day."}

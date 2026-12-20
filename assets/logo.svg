@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Morpheus: the face of a sleeping cub in a striped nightcap, a gold star hanging from the cap's tip, in front of a moon">
+  <title>Morpheus</title>
+  <defs>
+    <linearGradient id="mk-ground" gradientUnits="userSpaceOnUse" x1="28" y1="0" x2="228" y2="256">
+      <stop offset="0" stop-color="#2A2B74"/><stop offset=".5" stop-color="#191A48"/><stop offset="1" stop-color="#0F1020"/>
+    </linearGradient>
+    <radialGradient id="mk-moon" gradientUnits="userSpaceOnUse" cx="96" cy="60" r="190">
+      <stop offset="0" stop-color="#4A4CB8"/><stop offset=".5" stop-color="#34368A"/><stop offset="1" stop-color="#22235E"/>
+    </radialGradient>
+    <radialGradient id="mk-head" gradientUnits="userSpaceOnUse" cx="116" cy="84" r="84">
+      <stop offset="0" stop-color="#FFFDF6"/><stop offset=".55" stop-color="#F2EADC"/><stop offset="1" stop-color="#C2B9DE"/>
+    </radialGradient>
+    <linearGradient id="mk-cap" gradientUnits="userSpaceOnUse" x1="108" y1="18" x2="184" y2="84">
+      <stop offset="0" stop-color="#BDBDFF"/><stop offset=".4" stop-color="#7B7BF5"/><stop offset="1" stop-color="#4646B4"/>
+    </linearGradient>
+    <linearGradient id="mk-star" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFEDB8"/><stop offset=".5" stop-color="#F0C36B"/><stop offset="1" stop-color="#D58F3B"/>
+    </linearGradient>
+    <clipPath id="mk-tile"><rect width="256" height="256" rx="60"/></clipPath>
+    <clipPath id="mk-caplow"><path d="M103,78 C106,54 120,34 136,26 C146,21 157,26 161,38 C165,50 168,64 169,78 C152,67 120,67 103,78 Z"/></clipPath>
+    <clipPath id="mk-captip"><path d="M136,27 C146,8 180,6 196,26 C202,34 204,42 202,50 C200,53 197,52 196,49 C193,40 176,34 160,42 C152,46 140,40 136,27 Z"/></clipPath>
+  </defs>
+
+  <rect width="256" height="256" rx="60" fill="url(#mk-ground)"/>
+  <g clip-path="url(#mk-tile)">
+    <circle cx="136" cy="112" r="104" fill="url(#mk-moon)"/>
+  </g>
+
+  <!-- the cub's head, in the mascot's own coordinates -->
+  <g transform="translate(-97 2) scale(1.64)">
+    <circle cx="98" cy="73" r="14" fill="url(#mk-head)" stroke="#8D85C0" stroke-opacity=".55" stroke-width="1.3"/>
+    <ellipse cx="99" cy="74.5" rx="7.5" ry="8" fill="#E7B6CF"/>
+    <circle cx="174" cy="73" r="14" fill="url(#mk-head)" stroke="#8D85C0" stroke-opacity=".55" stroke-width="1.3"/>
+    <ellipse cx="173" cy="74.5" rx="7.5" ry="8" fill="#E7B6CF"/>
+    <path fill="url(#mk-head)" stroke="#8D85C0" stroke-opacity=".55" stroke-width="1.3" stroke-linejoin="round"
+      d="M136,60 C162,60 181,78 183,100 L190,110 Q184,112 181,116 L187,123 Q181,124 176,128 C168,138 154,144 136,144 C118,144 104,138 96,128 Q91,124 85,123 L91,116 Q88,112 82,110 L89,100 C91,78 110,60 136,60 Z"/>
+    <ellipse cx="101" cy="121" rx="8.5" ry="5.2" fill="#F29DB2" opacity=".8"/>
+    <ellipse cx="171" cy="121" rx="8.5" ry="5.2" fill="#F29DB2" opacity=".8"/>
+    <path d="M109,104 q8,8.5 16,0 M147,104 q8,8.5 16,0" fill="none" stroke="#2A2450" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M131.4,113 h9.2 q2.4,0 1.3,2.4 l-3.7,3.9 q-2.2,2 -4.4,0 l-3.7,-3.9 q-1.1,-2.4 1.3,-2.4 z" fill="#2A2450"/>
+    <path d="M129,123 q3.5,4.4 7,0 q3.5,4.4 7,0" fill="none" stroke="#2A2450" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <g transform="rotate(14 136 70)">
+      <path d="M103,78 C106,54 120,34 136,26 C146,21 157,26 161,38 C165,50 168,64 169,78 C152,67 120,67 103,78 Z" fill="url(#mk-cap)"/>
+      <g clip-path="url(#mk-caplow)" fill="none" stroke="#4646B4" stroke-width="6" opacity=".75">
+        <path d="M100,62 C120,50 152,50 172,62"/><path d="M108,44 C124,34 150,34 168,46"/>
+      </g>
+      <path d="M105,78.5 C121,68 151,68 167,78.5" fill="none" stroke="#4646B4" stroke-width="12" stroke-linecap="round"/>
+      <path d="M105,78 C121,67.5 151,67.5 167,78" fill="none" stroke="#BDBDFF" stroke-width="9.4" stroke-linecap="round"/>
+      <g transform="rotate(18 148 32)">
+        <path d="M136,27 C146,8 180,6 196,26 C202,34 204,42 202,50 C200,53 197,52 196,49 C193,40 176,34 160,42 C152,46 140,40 136,27 Z" fill="url(#mk-cap)"/>
+        <g clip-path="url(#mk-captip)" fill="none" stroke="#4646B4" stroke-width="6" opacity=".75">
+          <path d="M172,2 L165,44"/><path d="M194,12 L180,44"/>
+        </g>
+        <g transform="translate(199 63) rotate(-30) scale(1.5)">
+          <path d="M0,-10 L3.06,-4.21 L9.51,-3.09 L4.95,1.61 L5.88,8.09 L0,5.2 L-5.88,8.09 L-4.95,1.61 L-9.51,-3.09 L-3.06,-4.21 Z" fill="#2A2450" stroke="#2A2450" stroke-width="2.6" stroke-linejoin="round" opacity=".28" transform="translate(-.3 1.3)"/>
+          <path d="M0,-10 L3.06,-4.21 L9.51,-3.09 L4.95,1.61 L5.88,8.09 L0,5.2 L-5.88,8.09 L-4.95,1.61 L-9.51,-3.09 L-3.06,-4.21 Z" fill="url(#mk-star)" stroke="url(#mk-star)" stroke-width="2.6" stroke-linejoin="round"/>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <rect x="1.25" y="1.25" width="253.5" height="253.5" rx="58.75" fill="none" stroke="#BDBDFF" stroke-opacity=".22" stroke-width="2.5"/>
+</svg>

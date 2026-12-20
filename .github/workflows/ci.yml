@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      # The Python line Hermes ships with: the plugin runs inside Hermes's own interpreter.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run the tests
+        run: python -I -m unittest discover -s tests
+      - name: Check the page parses as a plain ES module
+        run: node --check --input-type=module < desktop/plugin.js
+      - name: Check the embedded moon cub matches its source drawing
+        if: runner.os == 'Linux'
+        run: |
+          python -I design/avatars/embed_avatar.py
+          git diff --exit-code desktop/plugin.js
+
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Hermes Agent (command line only)
+        run: |
+          curl -fsSL https://hermesagent.com/install.sh -o "$RUNNER_TEMP/install-hermes.sh"
+          bash "$RUNNER_TEMP/install-hermes.sh" --non-interactive --skip-browser --skip-computer-use --no-gateway-service
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Validate the plugin the way the Hermes catalog does
+        run: hermes plugins validate .

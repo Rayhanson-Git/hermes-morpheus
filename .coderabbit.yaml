@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+#
+# Morpheus: a Hermes Agent plugin (Python, plus one plain-ESM page for Hermes Desktop) that proposes
+# lasting facts from recent conversations and saves the approved ones to Hermes's memory.
+# Reviews are limited to breaking bugs and serious, realistically exploitable security problems.
+
+language: en-US
+
+reviews:
+  profile: chill
+  poem: false
+  auto_review:
+    enabled: true
+
+  # Not reviewed: images and the generated mascot markup.
+  path_filters:
+    - "!assets/**"
+    - "!design/**"
+    - "!**/*.svg"
+    - "!**/*.png"
+
+  path_instructions:
+    - path: "morpheus_core/**"
+      instructions: >-
+        Conversation text is untrusted data. Flag anything that lets it reach memory, the screen or a prompt
+        without the checks in extract.py (quotes found word for word in a user message, the order, secret and
+        markup screens), anything that deletes a memory entry instead of archiving it, and any import of a
+        Hermes name outside its public plugin API. Flag real bugs and security problems only. Skip style.
+    - path: "desktop/plugin.js"
+      instructions: >-
+        A plain ESM file loaded uncompiled by Hermes Desktop: no JSX, and imports only from
+        `@hermes/plugin-sdk`, `react` and `react/jsx-runtime`. The block between `// avatar:begin` and
+        `// avatar:end` is generated; do not review it. Flag real bugs only. Skip style.
